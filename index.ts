@@ -49,14 +49,15 @@ async function main() {
         fromMe = key.fromMe ?? true;
 
       if (fromMe) return;
-      if (!content || !key.remoteJid) return;
+      if (!key.remoteJid) return;
 
       const text =
         content instanceof proto.Message.ImageMessage
           ? content.caption
           : content instanceof proto.Message.ExtendedTextMessage
             ? content.text
-            : undefined;
+            : chat?.conversation ? chat.conversation : undefined;
+
       if (!text || (!isHearing && !text.includes(prefix))) return;
 
       if (text === prefix) {
@@ -68,10 +69,11 @@ async function main() {
           { quoted: message },
         );
         await sock.readMessages([key]);
-        isHearing = true;
 
         return;
       }
+
+      isHearing = false;
 
       const result = await Manager.process(
         LocalData._data.bot.system_language,

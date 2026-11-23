@@ -65,7 +65,7 @@ class Commands {
   /**
    * Loading command from folders automaticly
    */
-  static async loadCommands(callback?: () => void): Promise<void> {
+  static async loadCommands(callback?: () => Promise<void>): Promise<void> {
     Terminal.log("Loading commands");
 
     readdir("./src/commands", (err, files) => {
@@ -75,18 +75,24 @@ class Commands {
         Terminal.info("No such file on commands");
         return;
       }
+      Terminal.log("Files:", files);
 
       files.forEach(async (file) => {
         if (!file.endsWith(".ts")) return;
 
-        await import(`../commands/${file}`);
+        try {
+          await import(`../commands/${file}`);
+          Terminal.log("Importing file:", file);
+        } catch(error: unknown) {
+          if(!(error instanceof Error)) return;
+          Terminal.error("Error while importing file:", error);
+        }
       });
 
       Terminal.info(`Load ${files.length} files`);
 
+      callback?.call(this);
     });
-
-    callback?.call(null)
   }
 }
 
