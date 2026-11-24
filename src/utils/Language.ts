@@ -6,6 +6,8 @@ class Language {
   static _data: Record<string, string> = {};
 
   static load(language: LanguageList): void {
+    this._data = {}
+
     Terminal.log("Loading language, now use", language);
 
     const data = Reader.file("/src/languages/" + language + ".lang");

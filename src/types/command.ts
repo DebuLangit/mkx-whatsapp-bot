@@ -44,7 +44,7 @@ export type CommandParams = {
   /**
    * Content message
    */
-  content: proto.Message.IImageMessage | proto.Message.IExtendedTextMessage;
+  content: proto.Message.IImageMessage | proto.Message.IExtendedTextMessage | proto.IMessage;
   /**
    * Unsplited content message text or caption
    */

@@ -82,7 +82,6 @@ class Commands {
 
         try {
           await import(`../commands/${file}`);
-          Terminal.log("Importing file:", file);
         } catch(error: unknown) {
           if(!(error instanceof Error)) return;
           Terminal.error("Error while importing file:", error);
@@ -91,7 +90,9 @@ class Commands {
 
       Terminal.info(`Load ${files.length} files`);
 
-      callback?.call(this);
+      setTimeout(() => {
+        callback?.call(this);
+      }, 100)
     });
   }
 }

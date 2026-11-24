@@ -1,3 +1,5 @@
+ai.initiator=You are MKx, my personal asistance
+
 bot.general=MKx\n> Creatd by Khyro Industry\n\n%version
 
 command.group.create=Create new group
@@ -26,3 +28,5 @@ help.all=MKx's help\n\nMKx is an automation program created by Khyro Industry Fr
 help.detail=%cmd Detail\n> Alias: %alias\n\n%description\n\nUsage: %usage
 
 menu=Mkx Bot\n> By Khyro Industry\n\n```Easier your life with us```\n\nAll Commands:\n%menu\n\nv%version
+
+mode.change=Change mode into %mode

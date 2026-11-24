@@ -21,6 +21,14 @@ export const Terminal = {
   },
 
   /**
+   * Printing info
+   * @param args anything
+   */
+  print(...args: any[]): void {
+    console.log(chalk.gray.bold("[BOT]"), ...args);
+  },
+
+  /**
    * Printing error
    * @param args anything
    */

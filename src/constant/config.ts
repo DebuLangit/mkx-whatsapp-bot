@@ -12,5 +12,10 @@ export const CONFIG = {
 	/**
 	 * Training file directory
 	 */
-	TRAINING_PATH: "./settings/nlp.json",
+  TRAINING_PATH: "./settings/nlp.json",
+
+  /**
+   * Bot mode enums
+   */
+  MODE_ENUMS: ['command', 'chat']
 };

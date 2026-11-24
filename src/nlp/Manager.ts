@@ -53,6 +53,7 @@ export const Manager = {
         ],
       };
     });
+    console.log(commands)
 
     // Training nlp
     commands.forEach((e) => {

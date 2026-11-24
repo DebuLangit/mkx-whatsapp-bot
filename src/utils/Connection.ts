@@ -39,8 +39,8 @@ class Connection {
         (lastDisconnect?.error as Boom)?.output?.statusCode !==
         DisconnectReason.loggedOut;
       if (shouldReconnect) {
-        Terminal.info("Connection closed; reconnecting...");
-        setTimeout(() => main(), 3000);
+        Terminal.info("Connection closed; reconnecting on 10 sec...");
+        setTimeout(() => main(), 10_000);
       } else {
         Terminal.error("Logged out, please re-authenticate");
       }
