@@ -1,5 +1,6 @@
 import type { CommandParams } from "../types/command.ts";
 import { Commands } from "../utils/Commands.ts";
+import { Formatter } from "../utils/Formatter.ts";
 import { Language } from "../utils/Language.ts";
 
 Commands.add(
@@ -36,8 +37,8 @@ Commands.add(
     args: ["new-name"],
     isAdmin: true,
   },
-  async ({ sock, key, args }: CommandParams): Promise<void> => {
-    const newName = args.join(" ");
+  async ({ sock, key, text }: CommandParams): Promise<void> => {
+    const newName = Formatter.getQuote(text)[0];
     const old = await sock.groupMetadata(key.remoteJid!);
 
     if (
@@ -50,6 +51,14 @@ Commands.add(
       sock.sendMessage(key.remoteJid!, {
         text: Language.get("group.not.admin"),
       });
+      return;
+    }
+
+    if (!newName) {
+      sock.sendMessage(key.remoteJid!, {
+        text: Language.get("input.invalid"),
+      });
+
       return;
     }
 
@@ -72,7 +81,7 @@ Commands.add(
     args: ["new-description"],
     isAdmin: true,
   },
-  async ({ sock, key, args }: CommandParams): Promise<void> => {
+  async ({ sock, key, text }: CommandParams): Promise<void> => {
     const group = await sock.groupMetadata(key.remoteJid!);
 
     if (
@@ -88,7 +97,7 @@ Commands.add(
       return;
     }
 
-    const description = args.slice(1).join(" ");
+    const description = Formatter.getQuote(text)[0];
 
     await sock.groupUpdateDescription(key.remoteJid!, description);
 
@@ -107,7 +116,7 @@ Commands.add(
     args: ["mentions"],
     isAdmin: true,
   },
-  async ({ sock, key, content }: CommandParams): Promise<void> => {
+  async ({ sock, key, content, message }: CommandParams): Promise<void> => {
     const group = await sock.groupMetadata(key.remoteJid!);
 
     if (
@@ -123,7 +132,9 @@ Commands.add(
       return;
     }
 
-    const mentions = content.contextInfo?.mentionedJid ?? [];
+    const mentions = ("contextInfo" in content
+      ? content.contextInfo?.mentionedJid
+      : undefined) ?? [];
     if (mentions.length < 1) {
       sock.sendMessage(key.remoteJid!, {
         text: Language.get("group.promote.noMentions"),
@@ -165,7 +176,9 @@ Commands.add(
       return;
     }
 
-    const mentions = content.contextInfo?.mentionedJid ?? [];
+    const mentions = ("contextInfo" in content
+      ? content.contextInfo?.mentionedJid
+      : undefined) ?? [];
     if (mentions.length < 1) {
       sock.sendMessage(key.remoteJid!, {
         text: Language.get("group.demote.noMentions"),

@@ -1,48 +1,20 @@
-import makeWASocket, { Browsers, proto } from "@whiskeysockets/baileys";
-import { Connection } from "./src/utils/Connection.ts";
-import { Commands } from "./src/utils/Commands.ts";
-import pino from "pino";
-import { LocalData } from "./src/utils/LocalData.ts";
-import { Terminal } from "./src/utils/Terminal.ts";
-import { Language } from "./src/utils/Language.ts";
-import { useMultiFileAuthState } from "./src/utils/AuthState.ts";
-import { Manager } from "./src/nlp/Manager.ts";
-import { MessageHandler } from "./src/handler/messageUpsert.ts";
+import { App } from "./src/App";
+import { FlagHandler } from "./src/handler/flagHandler";
+import { LocalData } from "./src/utils/LocalData";
+import { Terminal } from "./src/utils/Terminal";
 
-/**
- * Main function
- */
-async function main() {
-  Terminal.log("Started app");
+process.stdout.write("\x1Bc");
 
-  const { state, saveCreds } = await useMultiFileAuthState("auth_info");
+const config = FlagHandler.setup();
+LocalData.setupFlag(config);
+App.setup(config);
 
-  const sock = makeWASocket({
-    auth: state,
-    printQRInTerminal: false,
-    logger: pino({ level: "debug" }),
-    browser: ["Windows", "Edge", "20.0.04"],
-    shouldSyncHistoryMessage: () => false,
-    syncFullHistory: false,
-    maxMsgRetryCount: 2,
-  });
+process.title = "MKx Wa Bot";
 
-  sock.ev.on("connection.update", async (event) => {
-    Connection.startEvent(event, main);
-  });
+// Before Exit
+process.on("SIGINT", async () => {
+	Terminal.log("\nStopping Whatsapp Bot");
+	Terminal.log("Config saved", await LocalData.saveSettings());
 
-  sock.ev.on("creds.update", saveCreds);
-
-  await Commands.loadCommands(async () => {
-    await Manager.setup();
-  });
-  LocalData.loadSettings();
-  Language.load(LocalData._data.bot.language);
-  Terminal.info("Owner execute code:", LocalData._active.code);
-
-  sock.ev.on("messages.upsert", async ({ messages }) => {
-    MessageHandler.upsert(messages, sock);
-  });
-}
-
-main();
+	setTimeout(() => process.exit(0), 100);
+});

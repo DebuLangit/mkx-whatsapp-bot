@@ -63,17 +63,16 @@ export const MessageHandler = {
         text,
       );
       const intent: string = result.intent as string;
-      Terminal.print("Command Intent:", intent);
 
-      if ((result.score as number) < 0.6) return;
+      if ((result.score as number) < 0.5) return;
       const splited = intent.split(".");
 
+      Terminal.print(splited, "->", key.remoteJid);
       switch (splited[0]) {
         case "command":
-          sock.readMessages([key]);
 
           const [_intent, intentKey, ..._] = splited;
-          const args = text.split(" ").filter((e) => e === prefix);
+          const args = text.split(" ").filter((e) => e !== prefix);
 
           if (!intentKey) return;
           await Commands.handle(intentKey, {
@@ -90,6 +89,12 @@ export const MessageHandler = {
     });
   },
 
+  /**
+   * Handling chat mode the applications
+   * @param message message data
+   * @param text text content
+   * @param sock WA connection
+   */
   async chatMode(
     message: WAMessage,
     text: string | null | undefined,
@@ -139,7 +144,6 @@ export const MessageHandler = {
       );
 
       const json = await response.json();
-      console.log(json.choices)
 
       if (!json.choices?.[0]?.message.content) throw new Error("Error response endpoint");
 

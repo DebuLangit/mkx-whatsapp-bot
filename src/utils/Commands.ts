@@ -9,7 +9,7 @@ import { Terminal } from "./Terminal.ts";
 import { Language } from "./Language.ts";
 
 /**
- * Utility class to store
+ * Utility class to store commands
  */
 class Commands {
   /**

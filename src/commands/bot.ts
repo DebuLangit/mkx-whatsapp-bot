@@ -47,7 +47,7 @@ Commands.add(
     LocalData._active.mode = 1;
 
     sock.sendMessage(key.remoteJid!, {
-      text: Language.get("mode.change").replace(/%mode/g, CONFIG.MODE_ENUMS[0] ?? ""),
+      text: Language.get("mode.change").replace(/%mode/g, CONFIG.MODE_ENUMS[1] ?? ""),
     });
   },
 );

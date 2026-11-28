@@ -2,6 +2,7 @@ ai.initiator=You are MKx, my personal asistance
 
 bot.general=MKx\n> Creatd by Khyro Industry\n\n%version
 
+command.chatmode=Change into chat mode
 command.group.create=Create new group
 command.group.demote=Demoting all mentioned user
 command.group.description=Change group description

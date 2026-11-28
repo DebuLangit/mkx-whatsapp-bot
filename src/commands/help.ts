@@ -10,37 +10,41 @@ Commands.add(
     alias: [],
     description: "command.help",
     category: "helper",
-    args: ["commands"],
+    args: [],
     read: true,
   },
-  async ({ sock, key, args }: CommandParams): Promise<void> => {
-    if (args.length > 0 && args[0]) {
-      const command = Commands.get(args[0], args.slice(1));
+  async ({ sock, key, args, text }: CommandParams): Promise<void> => {
+    const filters = Formatter.getQuote(text);
 
-      if (!command) {
+    if (filters.length > 0) {
+      filters.forEach((word) => {
+        const command = Commands.get(word, args.slice(1));
+
+        if (!command) {
+          sock.sendMessage(key.remoteJid!, {
+            text: `There is no command with that ${word}, you can use 'mkx menu'`,
+          });
+          return;
+        }
+
         sock.sendMessage(key.remoteJid!, {
-          text: "There is one command with that name, you can use 'mkx menu'",
+          text: Language.get("help.detail")
+            .replace("%cmd", Formatter.capitalWord(command.config.name))
+            .replace("%description", Language.get(command.config.description))
+            .replace(
+              "%alias",
+              command.config.alias.length > 0
+                ? command.config.alias.join(", ")
+                : "None",
+            )
+            .replace(
+              "%usage",
+              `mkx ${command.config.name}` +
+                command.config.args.map((e) => "<" + e + ">").join(" "),
+            ),
         });
-        return;
-      }
-
-      sock.sendMessage(key.remoteJid!, {
-        text: Language.get("help.detail")
-          .replace("%cmd", Formatter.capitalWord(command.config.name))
-          .replace("%description", Language.get(command.config.description))
-          .replace(
-            "%alias",
-            command.config.alias.length > 0
-              ? command.config.alias.join(", ")
-              : "None",
-          )
-          .replace(
-            "%usage",
-            `mkx ${command.config.name}` +
-              command.config.args.map((e) => "<" + e + ">").join(" "),
-          ),
       });
-      return;
+        return;
     }
 
     sock.sendMessage(key.remoteJid!, {

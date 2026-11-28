@@ -5,6 +5,7 @@ import { CONFIG } from "../constant/config";
 import { Terminal } from "../utils/Terminal";
 import type { TrainingFile } from "../types/model";
 import { Commands } from "../utils/Commands";
+import { DownloadNLPModel } from "../service/NLP-downloader";
 
 const client = new NlpManager({
   languages: [LocalData._data.bot.system_language],
@@ -28,7 +29,7 @@ export const Manager = {
     // Do training if no model found
     if (!fs.existsSync(CONFIG.TRAINING_PATH)) {
       Terminal.error("Training file not found in: ", CONFIG.TRAINING_PATH);
-      process.exit(1);
+      await DownloadNLPModel();
     }
 
     Terminal.log("Training model");
@@ -53,7 +54,6 @@ export const Manager = {
         ],
       };
     });
-    console.log(commands)
 
     // Training nlp
     commands.forEach((e) => {

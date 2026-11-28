@@ -5,6 +5,7 @@ import {
 } from "@whiskeysockets/baileys";
 import QRCode from "qrcode";
 import { Terminal } from "./Terminal.ts";
+import type { SetupConfig } from "../types/localData.ts";
 
 /**
  * Utility class to create or handle connection
@@ -19,7 +20,8 @@ class Connection {
    */
   static async startEvent(
     event: Partial<ConnectionState>,
-    main: () => Promise<void>,
+    main: (config: SetupConfig) => Promise<void>,
+    config: SetupConfig,
   ): Promise<void> {
     const { connection, lastDisconnect, qr } = event;
 
@@ -40,7 +42,7 @@ class Connection {
         DisconnectReason.loggedOut;
       if (shouldReconnect) {
         Terminal.info("Connection closed; reconnecting on 10 sec...");
-        setTimeout(() => main(), 10_000);
+        setTimeout(() => main(config), 10_000);
       } else {
         Terminal.error("Logged out, please re-authenticate");
       }

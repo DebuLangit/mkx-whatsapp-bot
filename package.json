@@ -2,10 +2,18 @@
   "name": "wa-bot",
   "module": "index.ts",
   "type": "module",
-  "private": true,
+  "author": {
+    "name": "CrzxaExe",
+    "url": "https://github.com/CrzxaExe"
+  },
+  "private": false,
   "scripts": {
-    "start": "bun index.ts",
-    "dev": "bun --watch index.ts"
+    "start": "bun .",
+    "start:debug": "bun . --mode debug",
+    "start:trace": "bun . --mode trace",
+    "start:warn": "bun . --mode warn",
+    "start:download": "bun . --nlp-download",
+    "dev": "bun --watch . --mode debug"
   },
   "devDependencies": {
     "@types/bun": "latest",
@@ -24,8 +32,10 @@
     "@whiskeysockets/baileys": "^7.0.0-rc14",
     "async-lock": "^1.4.1",
     "chalk": "^5.6.2",
+    "flg": "^3.0.0",
     "fs": "^0.0.1-security",
     "jimp": "^1.6.1",
+    "link-preview-js": "^6.0.0",
     "node-nlp": "^5.0.0-alpha.5",
     "pino": "^10.3.1",
     "qrcode": "^1.5.4",
