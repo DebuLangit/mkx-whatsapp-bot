@@ -23,7 +23,7 @@ export const MessageHandler = {
       const content = chat?.extendedTextMessage ?? chat?.imageMessage ?? chat,
         fromMe = key.fromMe ?? true;
 
-      if (fromMe) return;
+      // if (fromMe) return;
       if (!content || !key.remoteJid) return;
 
       const text =

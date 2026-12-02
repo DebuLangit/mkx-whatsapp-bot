@@ -36,6 +36,6 @@ export const CONFIG = {
 	/**
 	 * Training file directory
 	 */
-  TRAINING_PATH: "./settings/nlp.json",
+  TRAINING_PATH: "./settings/lyra-mk-wa-nlp.json",
 
 };
